@@ -7,10 +7,20 @@ const app = express();
 app.use(express.json());
 
 // DB Connection
-mongoose
-  .connect(process.env.DB_URL)
-  .then(() => console.log("MongoDB Connected"))
-  .catch((err) => console.log(err));
+
+// Maker the DataBase connection with ASync / AWAIt
+const connectDB = async () => {
+  try {
+    await mongoose.connect(process.env.DB_URL)
+     console.log("MongoDB Connected")
+     
+    } catch (error) {  // handling the Error
+
+    
+    console.log("DB Connection Error:", err);
+    
+  }
+}
 
 app.use("/api", taskRoutes);
 

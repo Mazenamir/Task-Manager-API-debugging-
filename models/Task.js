@@ -6,7 +6,7 @@ const taskSchema = new mongoose.Schema({
     required: true,
   },
   isCompleted: {
-    type: String,
+    type: Boolean,  //==>  it should boolen from "String" 
     default: "false",
   },
 });
